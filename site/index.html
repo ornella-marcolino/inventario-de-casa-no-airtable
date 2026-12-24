@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desapego da casa</title>
+<meta name="claude:search" content="Vitrine de desapego de uma casa: móveis, eletrodomésticos, eletrônicos e decoração à venda para amigos, com foto, preço e uma descrição carinhosa de cada peça. Dá para filtrar por categoria, buscar, ordenar por preço e abrir cada item para ver detalhes e copiar uma mensagem de interesse. Parece uma lojinha de bazar ou um catálogo de garage sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c1412);--ink:light-dark(#2a1d1a,#fbeee9);--soft:light-dark(#6e5a55,#cdb8b1);
+--coral:#f25c3b;--blush:light-dark(#ffe6dc,#3a2420);--teal:light-dark(#0b5e63,#7fd3d6);--card:light-dark(#fff,#261b18);--line:light-dark(#f1ddd5,#43302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.05;margin:0}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--coral);color:#fff;padding:12px max(5vw,16px);display:flex;align-items:center;gap:16px;justify-content:space-between}
+nav b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+nav a{color:#fff;text-decoration:none;font-weight:700}
+.hero{background:var(--coral);color:#fff;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero p{font-size:18px;max-width:34em;margin:18px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.stats div{font-size:15px}.stats strong{display:block;font-family:Fredoka,sans-serif;font-size:34px;font-weight:600}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px;margin:0 auto}}
+.how{background:var(--blush)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.how h3{font-size:22px;margin-bottom:6px;color:var(--teal)}
+.how p{margin:0;color:var(--soft)}
+@media(max-width:700px){.how .wrap{grid-template-columns:1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:1 1 100%}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 15px "Nunito Sans",sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0d2526)}
+input,select{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px}
+#q{flex:1 1 220px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .ph{aspect-ratio:4/3;background:var(--blush);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:6px}
+.price b{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;color:var(--coral)}
+.price span{font-size:14px;color:var(--teal);font-weight:800}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(30,15,10,.55)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dl img{width:100%;height:100%;object-fit:cover;max-height:560px;background:var(--blush)}
+.dl .tx{padding:26px;display:flex;flex-direction:column;gap:12px}
+.dl h2{font-size:clamp(26px,3.5vw,34px)}
+.dl p{margin:0}
+.meta{display:grid;gap:4px;font-size:15px;color:var(--soft);border-top:2px dashed var(--line);padding-top:12px}
+.meta b{color:var(--ink)}
+.btn{border:0;border-radius:999px;background:var(--coral);color:#fff;font:800 16px "Nunito Sans",sans-serif;padding:12px 20px;min-height:48px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+.ok{color:var(--teal);font-weight:800;min-height:1.5em}
+@media(max-width:700px){.dl{grid-template-columns:1fr}.dl img{max-height:46vh}}
+footer{background:var(--teal);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer h2{font-size:clamp(26px,4vw,38px)}
+footer p{margin:6px 0 0;max-width:40em}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><b>Desapego da casa</b><a href="#itens">Ver tudo</a></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Nossas coisas procuram um novo lar cheio de amor</h1>
+   <p>Estamos de mudança e algumas peças que fizeram parte da nossa história não vão com a gente. Separamos tudo aqui com preço de amigo, na esperança de que elas continuem por perto, na casa de quem a gente gosta.</p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <svg viewBox="0 0 420 340" role="img" aria-label="Ilustração de caixas de mudança com uma poltrona, uma planta e um coração">
+   <ellipse cx="210" cy="312" rx="190" ry="16" fill="#c9442a"/>
+   <rect x="40" y="70" width="340" height="230" rx="18" fill="#ff8a6e"/>
+   <rect x="72" y="98" width="120" height="96" rx="10" fill="#ffe6dc"/>
+   <line x1="132" y1="98" x2="132" y2="194" stroke="#ff8a6e" stroke-width="6"/><line x1="72" y1="146" x2="192" y2="146" stroke="#ff8a6e" stroke-width="6"/>
+   <path d="M300 92c0-16 22-20 28-4 6-16 28-12 28 4 0 20-28 34-28 34s-28-14-28-34z" fill="#fff"/>
+   <rect x="64" y="208" width="120" height="92" rx="6" fill="#d9a066"/><rect x="64" y="208" width="120" height="20" fill="#c48a52"/><rect x="114" y="208" width="20" height="52" fill="#f2d3a8"/>
+   <rect x="92" y="150" width="96" height="62" rx="6" fill="#e8b47c"/><rect x="92" y="150" width="96" height="14" fill="#d19a5f"/><rect x="132" y="150" width="16" height="36" fill="#f7e0bd"/>
+   <path d="M214 300v-74c0-22 16-34 36-34h52c20 0 36 12 36 34v74z" fill="#0b5e63"/><rect x="200" y="238" width="152" height="40" rx="16" fill="#0e7a80"/><rect x="206" y="296" width="8" height="12" fill="#5a3b2c"/><rect x="338" y="296" width="8" height="12" fill="#5a3b2c"/>
+   <path d="M352 300l-6-44h40l-6 44z" fill="#fff"/><path d="M366 256c-14-26-6-50 0-62 8 14 12 38 0 62zM366 256c-22-14-34-30-36-46 18 4 32 22 36 46zM366 256c14-20 30-30 44-30-6 18-24 30-44 30z" fill="#3c8f5a"/>
+   <circle cx="250" cy="160" r="0"/>
+  </svg>
+ </div>
+</header>
+
+<section class="how band">
+ <div class="wrap">
+  <div><h3>Escolha com calma</h3><p>Toque em qualquer peça para ver a foto maior, as medidas e a história dela.</p></div>
+  <div><h3>Mande um oi</h3><p>Gostou? Use o botão “Quero este!” para copiar uma mensagem pronta e mande pra gente no WhatsApp.</p></div>
+  <div><h3>Retire em São Paulo</h3><p>Quem chamar primeiro leva. A retirada é aqui em casa, com cafezinho incluso.</p></div>
+ </div>
+</section>
+
+<main class="band" id="itens">
+ <div class="wrap">
+  <h2 style="font-size:clamp(30px,4vw,42px);margin-bottom:18px">Tudo que está procurando casa</h2>
+  <div class="tools">
+   <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+   <input id="q" type="search" placeholder="Buscar, por exemplo: mesa, TV, luminária" aria-label="Buscar">
+   <select id="ord" aria-label="Ordenar">
+    <option value="d">Maior preço primeiro</option>
+    <option value="a">Menor preço primeiro</option>
+   </select>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <h2>Obrigado por dar um novo lar pras nossas coisinhas</h2>
+   <p>Preços pensados para amigos. Se algo fizer seu coração bater mais forte e o valor apertar, conversa com a gente.</p>
+  </div>
+  <a class="btn" href="#itens" style="text-decoration:none;display:inline-flex;align-items:center;background:#fff;color:#0b5e63">Voltar para as peças</a>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dl" style="position:relative">
+  <img id="di" alt="">
+  <div class="tx">
+   <h2 id="dt"></h2>
+   <div class="price" style="padding:0;margin:0"><b id="dp"></b><span id="dn"></span></div>
+   <p id="dd"></p>
+   <div class="meta" id="dm"></div>
+   <div class="row"><button class="btn" id="want" type="button">Quero este!</button><button class="btn alt" id="share" type="button">Copiar link</button></div>
+   <div class="ok" id="ok" aria-live="polite"></div>
+  </div>
+  <button class="x" id="close" type="button" aria-label="Fechar">×</button>
+ </div>
+</dialog>
+
+<script>
+{
+const items=[
+{n:45,c:"Casa e bem-estar",t:"Esteira profissional Movement",p:11000,s:"Bom",m:"Cerca de 212 × 86 × 145 cm. Peça grande: venha com transporte e ajuda.",d:"Foram muitos quilômetros juntos sem sair de casa. Essa esteira de academia aguentou maratona de série, treino de madrugada e aquela corridinha para compensar o brigadeiro. Firme, robusta e pronta para ser a parceira de treino de mais alguém."},
+{n:48,c:"Área externa",t:"Sofá de corda náutica verde",p:3850,s:"Bom",m:"Sofá de cerca de 3 lugares para área externa.",d:"O cantinho preferido da varanda. Recebeu cochilos de domingo, conversas que viraram madrugada e muito sol de fim de tarde. Corda náutica verde trançada, feito para morar ao ar livre."},
+{n:56,c:"Tecnologia",t:"Smart TV grande de cerca de 65\"",p:2200,s:"Bom",m:"Tela de cerca de 65\", bordas finas.",d:"Palco de muita maratona de série com pipoca e de final de campeonato com a casa cheia. Tela enorme, imagem linda e prontinha para virar o centro da sala de alguém."},
+{n:12,c:"Móveis",t:"4 cadeiras Serafina – Fernando Jaeger",p:2120,s:"Ótimo",m:"Cada uma: 44 × 50 × 81 cm. Vendidas como jogo.",d:"Quatro lugares que já ouviram muita risada em volta da mesa. Desenho clássico da Fernando Jaeger, estrutura preta fosca e assento azul-marinho. Novas, o jogo custa cerca de R$ 4.280."},
+{n:50,c:"Área externa",t:"3 banquetas altas de corda verde",p:1980,s:"Bom",m:"Jogo com 3 banquetas de bancada.",d:"Do lado da bancada, elas viram o lugar onde todo mundo para para beliscar enquanto a comida fica pronta. Corda náutica verde e encosto de madeira, para dentro ou para fora de casa."},
+{n:58,c:"Cozinha",t:"Lava-louças Electrolux 10 serviços",p:1979,s:"Ótimo",m:"84,5 × 44,8 × 61 cm. Voltagem 110V.",d:"A heroína silenciosa da casa: depois de cada jantar com amigos, ela cuidou da louça enquanto a gente cuidava da conversa. Inox, 7 programas e até função para higienizar as compras. Nova, custa cerca de R$ 3.600."},
+{n:3,c:"Bebê",t:"Cômoda Raika Lilibee verde",p:1910,s:"Ótimo",m:"92 × 136 × 53 cm. Tampo comporta trocador.",d:"Guardou os primeiros macacõezinhos e as fraldas das madrugadas. Verde jardim com pés de madeira clara, gavetas de abertura total e uma porta para os mimos. Pronta para receber um novo bebê."},
+{n:15,c:"Tecnologia",t:"Smart TV Samsung de cerca de 65\"",p:1900,s:"Ótimo",m:"Tela de cerca de 65\".",d:"Companheira de muitas noites de filme debaixo das cobertas. Imagem caprichada e bordas finas, em ótimo estado."},
+{n:52,c:"Área externa",t:"Cadeiras de corda verde com almofadas",p:1650,s:"Bom",m:"Com almofadas cinza.",d:"Fazem par perfeito com a varanda: confortáveis, charmosas e com detalhe de madeira no encosto. Já embalaram muito café da manhã sem pressa."},
+{n:14,c:"Casa e bem-estar",t:"Robô aspirador Roomba i7+",p:1500,s:"Bom",m:"Robô Ø 34 cm. Base de 48 × 31 × 39 cm.",d:"O integrante mais trabalhador da família. Mapeia a casa, limpa sozinho e ainda se esvazia na base. Quantas migalhas ele já não salvou antes da visita chegar? Novo, custa cerca de R$ 6.300."},
+{n:54,c:"Área externa",t:"Cervejeira Venax",p:1435,s:"Bom",m:"Cerca de 80 × 49,5 × 61 cm.",d:"Quantos corações ela já não ajudou a animar? Cerveja trincando a -4 °C em todo churrasco, aniversário e jogo do Brasil. Porta de vidro e display digital, pronta para a próxima festa."},
+{n:1,c:"Bebê",t:"Poltrona de amamentação com puff",p:1375,s:"Bom",m:"Poltrona de 72 × 88 × 106 cm, com puff.",d:"Foi o colo do colo: aqui aconteceram as mamadas da madrugada, os cochilos no peito e muito carinho. Encosto alto, tecido off-white macio e um puff para descansar os pés. Nova, custa cerca de R$ 2.500."},
+{n:49,c:"Decoração",t:"Tapete redondo mescla terracota",p:1375,s:"Bom",m:"Cerca de 2 m de diâmetro.",d:"Um abraço quentinho no chão da sala. Tons de terracota e off-white que deixam qualquer canto mais aconchegante para sentar e brincar."},
+{n:55,c:"Cozinha",t:"Purificador Electrolux com água gelada",p:1140,s:"Bom",m:"42,3 × 29 × 37,8 cm.",d:"Água natural, fria ou bem geladinha num toque. Refrigeração por compressor, para aguentar até o verão paulistano mais bravo."},
+{n:16,c:"Luz",t:"Par de pendentes Luzeiro – Marta Manente",p:1134,s:"Ótimo",m:"Cada um: 130 cm de altura × 29 cm de diâmetro.",d:"Peças de design autoral em vidro cristal, madeira e alça de couro. Davam aquela luz dourada de fim de noite. Novos, o par custa cerca de R$ 2.060."},
+{n:57,c:"Tecnologia",t:"TV Samsung com suporte de teto",p:1100,s:"Bom",m:"Com suporte articulado de teto.",d:"Perfeita para ver TV deitado, do jeito que a preguiça gosta. Vem com suporte articulado para deixar a tela no ângulo certinho."},
+{n:25,c:"Tecnologia",t:"Echo Show 10 – Alexa com tela giratória",p:1045,s:"Ótimo",m:"25,1 × 23 × 17,2 cm.",d:"Tocou a trilha sonora da casa, lembrou dos compromissos e virou a tela para acompanhar a gente pela cozinha. Uma assistente simpática procurando nova família. Nova, custa cerca de R$ 1.900."},
+{n:42,c:"Móveis",t:"Mesa lateral em C com alça de couro",p:990,s:"Ótimo",m:"Encaixa ao lado ou por cima do braço do sofá.",d:"Segurou muita xícara de chá e o livro da vez ao lado do sofá. Laca branca, alça de couro caramelo e base cobre: um charme discreto."},
+{n:8,c:"Móveis",t:"Mesa de jantar redonda freijó",p:935,s:"Ótimo",m:"Ø 120 cm, 4 lugares.",d:"Onde a gente comemorou, conversou e repetiu a sobremesa. Tampo em freijó e base cônica com desenho espinha de peixe. Redonda, para ninguém ficar de fora da conversa."},
+{n:38,c:"Cozinha",t:"Micro-ondas Panasonic 4 em 1 com airfryer",p:825,s:"Ótimo",m:"52 × 32,8 × 50,7 cm, 30 L. Voltagem 110V.",d:"Esquenta, assa, grelha e ainda faz a batatinha crocante da airfryer. Um faz-tudo da cozinha em ótimo estado. Novo, custa cerca de R$ 1.500."},
+{n:51,c:"Área externa",t:"3 mesinhas de corda + planta",p:825,s:"Bom",m:"Jogo com 3 peças: 2 verdes e 1 cinza.",d:"Viram mesinha, banquinho ou cachepô, conforme o humor do dia. Corda náutica com pés de metal e uma plantinha pendente de brinde."},
+{n:10,c:"Móveis",t:"Carrinho de apoio Modalle",p:800,s:"Ótimo",m:"Alumínio off-white, chapa perfurada e rodas de madeira teca.",d:"Já foi bar de festa, apoio de varanda e mesinha de café. Leve, com rodinhas de teca e um desenho que encanta todo mundo que passa."},
+{n:9,c:"Luz",t:"Pendente Meia Lua – Fernando Jaeger",p:660,s:"Ótimo",m:"38 cm de altura × Ø 44 cm.",d:"Uma luz suave em verde-água com detalhes de madeira, estilo escandinavo. Deixou muitos jantares mais bonitos. Nova, custa cerca de R$ 1.330."},
+{n:6,c:"Decoração",t:"Planta artificial grande com vaso de vidro",p:370,s:"Ótimo",m:"Cerca de 1,7 m de altura.",d:"A plantinha que nunca reclamou da falta de rega. Alta, cheia de folhas e com cara de verdade, num vaso de vidro com casca de pinus."},
+{n:7,c:"Decoração",t:"Quadro grande de fotografia de árvore",p:350,s:"Ótimo",m:"83 × 120 cm, moldura preta com vidro.",d:"Olhar para cima e ver a copa de um pinheiro: um respiro de natureza na parede. Fotografia grande, emoldurada com vidro."},
+{n:20,c:"Cozinha",t:"Purificador Electrolux PE11X",p:310,s:"Bom",m:"33 × 25 × 28,4 cm. Bivolt.",d:"Pequeno, prata e eficiente. Água natural, fria e gelada, e ainda avisa quando é hora de trocar o filtro."},
+{n:28,c:"Decoração",t:"Par de ampulhetas de vidro rosê",p:165,s:"Ótimo",m:"Uma grande e uma pequena.",d:"Para lembrar que o tempo bom passa devagar quando a gente está em casa. Vidro soprado rosê com areia marrom."},
+{n:18,c:"Cozinha",t:"Airfryer Philips Walita",p:150,s:"Bom",m:"Até 200 °C, timer de 30 min.",d:"Responsável por muita batata frita sem culpa e pão de queijo quentinho no lanche da tarde. Funcionando que é uma beleza."},
+{n:40,c:"Decoração",t:"Arranjo de galhos floridos azuis",p:140,s:"Ótimo",m:"Em vaso alto de vidro.",d:"Uma primavera eterna em tons de azul e verde-água. Dá vida a qualquer aparador."},
+{n:19,c:"Cozinha",t:"Torradeira Electrolux inox",p:125,s:"Bom",m:"2 fatias.",d:"Abriu muitas manhãs com cheirinho de pão tostado. Inox escovado e sempre pontual."},
+{n:11,c:"Casa e bem-estar",t:"Lixeira inox com pedal Tramontina",p:100,s:"Bom",m:"Cerca de 12 L, balde removível.",d:"Discreta, elegante e sempre a postos. Inox polido com tampa que fecha suave."},
+{n:17,c:"Cozinha",t:"Sanduicheira e grill Oster",p:100,s:"Usado",m:"Tampa inox e chapas antiaderentes.",d:"Rainha do misto-quente de domingo. Tem marquinhas de uso e muitas histórias de lanche caprichado."},
+{n:37,c:"Casa e bem-estar",t:"Cesto de roupa cinza com tampa",p:65,s:"Bom",m:"Plástico vazado com tampa.",d:"Guardou com paciência todas as meias perdidas da casa. Cinza, vazado e com tampa."}
+];
+const cats=["Tudo",...new Set(items.map(i=>i.c))];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+let cat="Tudo",cur=null;
+$("stats").innerHTML=`<div><strong>${items.length}</strong>peças esperando você</div><div><strong>${brl(Math.min(...items.map(i=>i.p)))}</strong>a partir de</div><div><strong>${cats.length-1}</strong>categorias</div>`;
+$("chips").innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function draw(){
+ const q=norm($("q").value.trim()),o=$("ord").value;
+ const list=items.filter(i=>(cat==="Tudo"||i.c===cat)&&(!q||norm(i.t+" "+i.d+" "+i.c).includes(q))).sort((a,b)=>o==="a"?a.p-b.p:b.p-a.p);
+ $("grid").innerHTML=list.length?list.map(i=>`<button class="card" type="button" data-n="${i.n}"><div class="ph"><img src="img/${i.n}.jpg" alt="${i.t}" loading="lazy"></div><div class="tx"><h3>${i.t}</h3><p>${i.d}</p><div class="price"><b>${brl(i.p)}</b><span>${i.c}</span></div></div></button>`).join(""):`<div class="empty">Nada por aqui com esse nome. Tente outra palavra ou veja tudo.</div>`;
+}
+function open(n){
+ const i=items.find(x=>x.n===n);if(!i)return;cur=i;
+ $("di").src=`img/${i.n}.jpg`;$("di").alt=i.t;$("dt").textContent=i.t;$("dp").textContent=brl(i.p);$("dn").textContent=i.c;
+ $("dd").textContent=i.d;$("dm").innerHTML=`<div><b>Medidas e detalhes:</b> ${i.m}</div><div><b>Estado:</b> ${i.s}</div><div><b>Retirada:</b> em São Paulo</div>`;
+ $("ok").textContent="";
+ if(!$("dlg").open)$("dlg").showModal();
+ if(location.hash!=="#item-"+n)history.replaceState(null,"","#item-"+n);
+}
+function close(){if($("dlg").open)$("dlg").close()}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);$("ok").textContent=msg}catch(e){$("ok").textContent="Não deu para copiar aqui. Mande: "+t}}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+$("q").addEventListener("input",draw);$("ord").addEventListener("change",draw);
+$("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.n)});
+$("close").addEventListener("click",close);
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))close()});
+$("dlg").addEventListener("close",()=>{if(location.hash.startsWith("#item-"))history.replaceState(null,"","#itens")});
+$("want").addEventListener("click",()=>copy(`Oi! Vi no Desapego da casa e quero o item "${cur.t}" (${brl(cur.p)}). Ainda está disponível?`,"Mensagem copiada! Agora é só colar no WhatsApp pra gente."));
+$("share").addEventListener("click",()=>copy(location.href.split("#")[0]+"#item-"+cur.n,"Link copiado. Mande para quem pode gostar!"));
+function route(){const m=location.hash.match(/^#item-(\d+)$/);if(m)open(+m[1])}
+addEventListener("hashchange",route);
+draw();route();
+}
+</script>
+</body>
+</html>
