@@ -45,7 +45,12 @@ input,select{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;transition:transform .2s}
 .card:hover{transform:translateY(-3px)}
-.card .ph{aspect-ratio:4/3;background:var(--blush);overflow:hidden}
+.card .ph{aspect-ratio:4/3;background:var(--blush);overflow:hidden;position:relative}
+.tag{position:absolute;top:12px;left:12px;border-radius:999px;padding:5px 12px;font:800 14px "Nunito Sans",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tag.v{background:#2a1d1a;color:#fff}.tag.r{background:#ffd447;color:#2a1d1a}
+.card.sold .ph img{filter:grayscale(1);opacity:.6}.card.sold .price b{text-decoration:line-through;color:var(--soft)}
+.note{margin:0;padding:10px 14px;border-radius:14px;background:var(--blush);font-weight:600}
+.btn:disabled{background:var(--line);color:var(--soft);cursor:default}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:21px}
@@ -157,15 +162,15 @@ const items=[
 {n:56,c:"Tecnologia",t:"Smart TV grande de cerca de 65\"",p:2200,s:"Bom",m:"Tela de cerca de 65\", bordas finas.",d:"Palco de muita maratona de série com pipoca e de final de campeonato com a casa cheia. Tela enorme, imagem linda e prontinha para virar o centro da sala de alguém."},
 {n:12,c:"Móveis",t:"4 cadeiras Serafina – Fernando Jaeger",p:2120,s:"Ótimo",m:"Cada uma: 44 × 50 × 81 cm. Vendidas como jogo.",d:"Quatro lugares que já ouviram muita risada em volta da mesa. Desenho clássico da Fernando Jaeger, estrutura preta fosca e assento azul-marinho. Novas, o jogo custa cerca de R$ 4.280."},
 {n:50,c:"Área externa",t:"3 banquetas altas de corda verde",p:1980,s:"Bom",m:"Jogo com 3 banquetas de bancada.",d:"Do lado da bancada, elas viram o lugar onde todo mundo para para beliscar enquanto a comida fica pronta. Corda náutica verde e encosto de madeira, para dentro ou para fora de casa."},
-{n:58,c:"Cozinha",t:"Lava-louças Electrolux 10 serviços",p:1979,s:"Ótimo",m:"84,5 × 44,8 × 61 cm. Voltagem 110V.",d:"A heroína silenciosa da casa: depois de cada jantar com amigos, ela cuidou da louça enquanto a gente cuidava da conversa. Inox, 7 programas e até função para higienizar as compras. Nova, custa cerca de R$ 3.600."},
+{n:58,c:"Cozinha",t:"Lava-louças Electrolux 10 serviços",p:1979,st:"r",s:"Ótimo",m:"84,5 × 44,8 × 61 cm. Voltagem 110V.",d:"A heroína silenciosa da casa: depois de cada jantar com amigos, ela cuidou da louça enquanto a gente cuidava da conversa. Inox, 7 programas e até função para higienizar as compras. Nova, custa cerca de R$ 3.600."},
 {n:3,c:"Bebê",t:"Cômoda Raika Lilibee verde",p:1910,s:"Ótimo",m:"92 × 136 × 53 cm. Tampo comporta trocador.",d:"Guardou os primeiros macacõezinhos e as fraldas das madrugadas. Verde jardim com pés de madeira clara, gavetas de abertura total e uma porta para os mimos. Pronta para receber um novo bebê."},
 {n:15,c:"Tecnologia",t:"Smart TV Samsung de cerca de 65\"",p:1900,s:"Ótimo",m:"Tela de cerca de 65\".",d:"Companheira de muitas noites de filme debaixo das cobertas. Imagem caprichada e bordas finas, em ótimo estado."},
 {n:52,c:"Área externa",t:"Cadeiras de corda verde com almofadas",p:1650,s:"Bom",m:"Com almofadas cinza.",d:"Fazem par perfeito com a varanda: confortáveis, charmosas e com detalhe de madeira no encosto. Já embalaram muito café da manhã sem pressa."},
-{n:14,c:"Casa e bem-estar",t:"Robô aspirador Roomba i7+",p:1500,s:"Bom",m:"Robô Ø 34 cm. Base de 48 × 31 × 39 cm.",d:"O integrante mais trabalhador da família. Mapeia a casa, limpa sozinho e ainda se esvazia na base. Quantas migalhas ele já não salvou antes da visita chegar? Novo, custa cerca de R$ 6.300."},
+{n:14,c:"Casa e bem-estar",t:"Robô aspirador Roomba i7+",p:1500,st:"v",s:"Bom",m:"Robô Ø 34 cm. Base de 48 × 31 × 39 cm.",d:"O integrante mais trabalhador da família. Mapeia a casa, limpa sozinho e ainda se esvazia na base. Quantas migalhas ele já não salvou antes da visita chegar? Novo, custa cerca de R$ 6.300."},
 {n:54,c:"Área externa",t:"Cervejeira Venax",p:1435,s:"Bom",m:"Cerca de 80 × 49,5 × 61 cm.",d:"Quantos corações ela já não ajudou a animar? Cerveja trincando a -4 °C em todo churrasco, aniversário e jogo do Brasil. Porta de vidro e display digital, pronta para a próxima festa."},
 {n:1,c:"Bebê",t:"Poltrona de amamentação com puff",p:1375,s:"Bom",m:"Poltrona de 72 × 88 × 106 cm, com puff.",d:"Foi o colo do colo: aqui aconteceram as mamadas da madrugada, os cochilos no peito e muito carinho. Encosto alto, tecido off-white macio e um puff para descansar os pés. Nova, custa cerca de R$ 2.500."},
 {n:49,c:"Decoração",t:"Tapete redondo mescla terracota",p:1375,s:"Bom",m:"Cerca de 2 m de diâmetro.",d:"Um abraço quentinho no chão da sala. Tons de terracota e off-white que deixam qualquer canto mais aconchegante para sentar e brincar."},
-{n:55,c:"Cozinha",t:"Purificador Electrolux com água gelada",p:1140,s:"Bom",m:"42,3 × 29 × 37,8 cm.",d:"Água natural, fria ou bem geladinha num toque. Refrigeração por compressor, para aguentar até o verão paulistano mais bravo."},
+{n:55,c:"Cozinha",t:"Purificador Electrolux com água gelada",p:310,s:"Bom",m:"42,3 × 29 × 37,8 cm.",d:"Água natural, fria ou bem geladinha num toque. Refrigeração por compressor, para aguentar até o verão paulistano mais bravo."},
 {n:16,c:"Luz",t:"Par de pendentes Luzeiro – Marta Manente",p:1134,s:"Ótimo",m:"Cada um: 130 cm de altura × 29 cm de diâmetro.",d:"Peças de design autoral em vidro cristal, madeira e alça de couro. Davam aquela luz dourada de fim de noite. Novos, o par custa cerca de R$ 2.060."},
 {n:57,c:"Tecnologia",t:"TV Samsung com suporte de teto",p:1100,s:"Bom",m:"Com suporte articulado de teto.",d:"Perfeita para ver TV deitado, do jeito que a preguiça gosta. Vem com suporte articulado para deixar a tela no ângulo certinho."},
 {n:25,c:"Tecnologia",t:"Echo Show 10 – Alexa com tela giratória",p:1045,s:"Ótimo",m:"25,1 × 23 × 17,2 cm.",d:"Tocou a trilha sonora da casa, lembrou dos compromissos e virou a tela para acompanhar a gente pela cozinha. Uma assistente simpática procurando nova família. Nova, custa cerca de R$ 1.900."},
@@ -190,18 +195,22 @@ const cats=["Tudo",...new Set(items.map(i=>i.c))];
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const $=id=>document.getElementById(id);
 let cat="Tudo",cur=null;
-$("stats").innerHTML=`<div><strong>${items.length}</strong>peças esperando você</div><div><strong>${brl(Math.min(...items.map(i=>i.p)))}</strong>a partir de</div><div><strong>${cats.length-1}</strong>categorias</div>`;
+const avail=items.filter(i=>i.st!=="v");
+const TAG={v:"Vendido",r:"Tem gente interessada"};
+const NOTE={v:"Esta já encontrou um novo lar. Obrigado pelo carinho!",r:"Já tem uma pessoa interessada. Se quiser, mande um oi: se não der certo com ela, você é o próximo da fila."};
+$("stats").innerHTML=`<div><strong>${avail.length}</strong>peças esperando você</div><div><strong>${brl(Math.min(...avail.map(i=>i.p)))}</strong>a partir de</div><div><strong>${cats.length-1}</strong>categorias</div>`;
 $("chips").innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function draw(){
  const q=norm($("q").value.trim()),o=$("ord").value;
- const list=items.filter(i=>(cat==="Tudo"||i.c===cat)&&(!q||norm(i.t+" "+i.d+" "+i.c).includes(q))).sort((a,b)=>o==="a"?a.p-b.p:b.p-a.p);
- $("grid").innerHTML=list.length?list.map(i=>`<button class="card" type="button" data-n="${i.n}"><div class="ph"><img src="img/${i.n}.jpg" alt="${i.t}" loading="lazy"></div><div class="tx"><h3>${i.t}</h3><p>${i.d}</p><div class="price"><b>${brl(i.p)}</b><span>${i.c}</span></div></div></button>`).join(""):`<div class="empty">Nada por aqui com esse nome. Tente outra palavra ou veja tudo.</div>`;
+ const list=items.filter(i=>(cat==="Tudo"||i.c===cat)&&(!q||norm(i.t+" "+i.d+" "+i.c).includes(q))).sort((a,b)=>(a.st==="v")-(b.st==="v")||(o==="a"?a.p-b.p:b.p-a.p));
+ $("grid").innerHTML=list.length?list.map(i=>`<button class="card${i.st==="v"?" sold":""}" type="button" data-n="${i.n}"><div class="ph"><img src="img/${i.n}.jpg" alt="${i.t}" loading="lazy">${i.st?`<span class="tag ${i.st}">${TAG[i.st]}</span>`:""}</div><div class="tx"><h3>${i.t}</h3><p>${i.d}</p><div class="price"><b>${brl(i.p)}</b><span>${i.c}</span></div></div></button>`).join(""):`<div class="empty">Nada por aqui com esse nome. Tente outra palavra ou veja tudo.</div>`;
 }
 function open(n){
  const i=items.find(x=>x.n===n);if(!i)return;cur=i;
  $("di").src=`img/${i.n}.jpg`;$("di").alt=i.t;$("dt").textContent=i.t;$("dp").textContent=brl(i.p);$("dn").textContent=i.c;
- $("dd").textContent=i.d;$("dm").innerHTML=`<div><b>Medidas e detalhes:</b> ${i.m}</div><div><b>Estado:</b> ${i.s}</div><div><b>Retirada:</b> em São Paulo</div>`;
+ $("dd").textContent=i.d;$("dm").innerHTML=`<div><b>Medidas e detalhes:</b> ${i.m}</div><div><b>Estado:</b> ${i.s}</div><div><b>Retirada:</b> em São Paulo</div>`+(i.st?`<p class="note">${NOTE[i.st]}</p>`:"");
+ $("want").disabled=i.st==="v";$("want").textContent=i.st==="v"?"Já foi vendido":i.st==="r"?"Entrar na fila":"Quero este!";
  $("ok").textContent="";
  if(!$("dlg").open)$("dlg").showModal();
  if(location.hash!=="#item-"+n)history.replaceState(null,"","#item-"+n);
@@ -214,7 +223,7 @@ $("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)op
 $("close").addEventListener("click",close);
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))close()});
 $("dlg").addEventListener("close",()=>{if(location.hash.startsWith("#item-"))history.replaceState(null,"","#itens")});
-$("want").addEventListener("click",()=>copy(`Oi! Vi no Desapego da casa e quero o item "${cur.t}" (${brl(cur.p)}). Ainda está disponível?`,"Mensagem copiada! Agora é só colar no WhatsApp pra gente."));
+$("want").addEventListener("click",()=>copy(cur.st==="r"?`Oi! Vi no Desapego da casa que já tem gente interessada no item "${cur.t}" (${brl(cur.p)}). Se não der certo, eu quero!`:`Oi! Vi no Desapego da casa e quero o item "${cur.t}" (${brl(cur.p)}). Ainda está disponível?`,"Mensagem copiada! Agora é só colar no WhatsApp pra gente."));
 $("share").addEventListener("click",()=>copy(location.href.split("#")[0]+"#item-"+cur.n,"Link copiado. Mande para quem pode gostar!"));
 function route(){const m=location.hash.match(/^#item-(\d+)$/);if(m)open(+m[1])}
 addEventListener("hashchange",route);

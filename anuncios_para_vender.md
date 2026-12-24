@@ -30,7 +30,7 @@ Medidas de cada cadeira: 44 x 50 x 81 cm (L x P x A). Novas custam cerca de R$ 4
 **3 banquetas altas de corda náutica verde com encosto de madeira**
 Banquetas de bancada com estrutura metálica verde-escuro, assento e encosto em corda náutica trançada e acabamento de madeira no encosto. Servem para área interna e externa. Bom estado.
 
-## 6. Lava-louças Electrolux 10 serviços inox – R$ 1.979
+## 6. Lava-louças Electrolux 10 serviços inox – R$ 1.979 – TEM INTERESSADO
 **Lava-louças Electrolux LL10X – 10 serviços, inox, 110V**
 Lava-louças de piso, porta inox, 7 programas (Express 30', Pesado/Turbo, Delicado, Higienizar Compras, AutoSense) e opções de meia carga, secagem extra e higienizar louça a 70 °C. Ótimo estado.
 Medidas: 84,5 x 44,8 x 61 cm (A x L x P). Voltagem 110V. Nova custa cerca de R$ 3.600.
@@ -48,7 +48,7 @@ Smart TV Samsung de tela grande e bordas finas, em ótimo estado e funcionando. 
 **[2 – confirmar] cadeiras de corda náutica verde com almofadas**
 Cadeiras para área externa ou interna, estrutura metálica verde, assento e encosto em corda náutica trançada, detalhe de madeira e almofadas cinza. Bom estado.
 
-## 10. Robô aspirador iRobot Roomba i7+ – R$ 1.500
+## 10. Robô aspirador iRobot Roomba i7+ – R$ 1.500 – VENDIDO
 **iRobot Roomba i7+ com base autoesvaziante (Clean Base)**
 Robô aspirador com mapeamento da casa por câmera, controle por app e Wi-Fi. Acompanha a base Clean Base, que esvazia o reservatório sozinha. Bom estado e funcionando.
 Robô: Ø 34 x 9,2 cm. Base: cerca de 48 x 31 x 39 cm. Novo custa cerca de R$ 6.300.
@@ -67,7 +67,7 @@ Poltrona: 72 x 88 x 106 cm (L x P x A). Nova custa cerca de R$ 2.500.
 **Tapete redondo grande, mescla terracota e off-white, [~2 m – confirmar medida]**
 Tapete redondo de textura mescla em tons terracota/rosado e off-white. Bom estado.
 
-## 14. Purificador Electrolux gelada (compressor) – R$ 1.140
+## 14. Purificador Electrolux gelada (compressor) – R$ 310
 **Purificador de água Electrolux [PC41X – confirmar], gelada por compressor**
 Purificador prata com 3 temperaturas (natural, fria e gelada), refrigeração por compressor e painel touch. Bom estado e funcionando.
 Medidas: 42,3 x 29 x 37,8 cm (A x L x P).
